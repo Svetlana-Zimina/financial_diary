@@ -1,5 +1,8 @@
 from decimal import Decimal
 
+import aiohttp
+import requests
+
 from app.enum import CurrencyEnum
 
 FALLBACK_RATES: dict[tuple[str, str], Decimal] = {
@@ -12,5 +15,26 @@ FALLBACK_RATES: dict[tuple[str, str], Decimal] = {
 }
 
 
-def get_exchange_rate(base: CurrencyEnum, target: CurrencyEnum) -> Decimal:
+async def get_exchange_rate(base: CurrencyEnum, target: CurrencyEnum) -> Decimal:
+
+    # Для интеграции с API конвертации валют
+    # url = ""
+
+    # timeout = aiohttp.ClientTimeout(total=5.0)
+
+    # try:
+    #     async with aiohttp.ClientSession(timeout=timeout) as session:
+    #         async with session.get(url) as response:
+    #             response.raise_for_status()
+    #             data = await response.json()
+    #             base_map = data.get(base, {})
+    #             rate = base_map.get(target)
+
+    #     if rate is not None and isinstance(rate, (int, float)):
+    #         return Decimal(rate)
+    #     raise KeyError("Rate not found")
+
+    # except Exception:
+    #     return FALLBACK_RATES.get((base, target), Decimal(1))
+
     return FALLBACK_RATES.get((base, target), Decimal(1))
